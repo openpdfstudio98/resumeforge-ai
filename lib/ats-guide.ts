@@ -56,6 +56,6 @@ export const atsGuide = {
 } satisfies Record<Locale,unknown>;
 
 export const sisterSites = {
-  en:{label:"More free tools",links:[["OpenPDF Studio","https://www.openpdfstudio.com/"],["Image Tools Studio","https://image.openpdfstudio.com/"],["Kira Cepat","https://kira.openpdfstudio.com/"]]},
-  ms:{label:"Alat percuma lain",links:[["OpenPDF Studio","https://www.openpdfstudio.com/ms/gabung-pdf"],["Image Tools Studio","https://image.openpdfstudio.com/"],["Kira Cepat","https://kira.openpdfstudio.com/"]]},
+  en:{label:"More free tools",links:[["OpenPDFStudio","https://www.openpdfstudio.com/"],["Image Tools Studio","https://image.openpdfstudio.com/"],["Kira Cepat","https://kira.openpdfstudio.com/"]]},
+  ms:{label:"Alat percuma lain",links:[["OpenPDFStudio","https://www.openpdfstudio.com/ms/gabung-pdf"],["Image Tools Studio","https://image.openpdfstudio.com/"],["Kira Cepat","https://kira.openpdfstudio.com/"]]},
 } satisfies Record<Locale,{label:string;links:[string,string][]}>;
