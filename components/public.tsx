@@ -119,6 +119,7 @@ export function Reading({locale,path,guide}:{locale:Locale;path:NavKey;guide?:ty
     {guide&&<a className="text-link" href={`/${locale}/career`}>← <Ui>{t.nav.career}</Ui></a>}
     <div className="eyebrow"><Ui>{t.resources}</Ui></div><h1><Ui>{content.title}</Ui></h1><p className="lead"><Ui>{content.intro}</Ui></p>
     {content.sections.map(([heading,body])=><section key={heading}><h2><Ui>{heading}</Ui></h2><p><Ui>{body}</Ui></p></section>)}
+    {guide && <a className="btn primary" href={`/${locale}/builder${guide==="fresh-graduate-resume"||guide==="resume-without-experience"?"?template=fresh-graduate":""}`}><Ui>{t.start}</Ui><ArrowRight size={16}/></a>}
     {path==="contact" && <a className="btn primary" href={email&&/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)?`mailto:${email}`:"https://github.com/openpdfstudio98"}><Ui>{extraCopy[locale].contact}</Ui><ArrowRight size={16}/></a>}
     {path==="privacy" && <a className="btn" href={`/${locale}/resumes`}><Ui>{t.nav.resumes}</Ui></a>}
   </article>;
