@@ -23,7 +23,7 @@ export const articles:Record<Locale,Record<ContentKey|GuideKey,Article>> = {
     ]},
     privacy:{title:"Privacy Policy",intro:"Civora Resume stores resume data locally in V1.",sections:[
       ["Resume data","Drafts and one previous save are stored in your browser’s local storage. The editor, job-description checker and export tools process data on your device. The checker does not save pasted text or job descriptions."],
-      ["Cookies and hosting","This release does not set analytics or advertising cookies and does not load ads. The hosting provider may process routine connection information when it serves the site. Drafts and job descriptions are never included in page URLs or network requests."],
+      ["Cookies, ads and hosting","This site shows ads from Google AdSense. Google and its partners may use cookies or similar technology to show ads based on your visits to this and other websites. You can turn off personalised ads in Google's Ad Settings. Civora Resume does not set its own analytics cookies. The hosting provider may process routine connection information when it serves the site. Drafts and job descriptions are never included in page URLs or network requests."],
       ["Your controls","Use My Resumes to download or delete your drafts. Deleting a draft also clears the previous saved copy. Delete all local data clears the workspace and recovery data. Your browser’s site-data controls can also clear local storage."],
       ["Downloaded files","Files saved to your device or shared with other services are controlled separately. Deleting a draft inside Civora Resume does not remove those files."],
     ]},
@@ -100,7 +100,7 @@ export const articles:Record<Locale,Record<ContentKey|GuideKey,Article>> = {
     ]},
     privacy:{title:"Dasar Privasi",intro:"Civora Resume menyimpan data resume secara setempat dalam V1.",sections:[
       ["Data resume","Draf dan satu versi terdahulu disimpan dalam storan setempat pelayar. Editor, semakan huraian kerja dan eksport memproses data pada peranti anda. Teks yang ditampal dan huraian kerja tidak disimpan oleh alat semakan."],
-      ["Kuki dan pengehosan","Keluaran ini tidak menetapkan kuki analitik atau pengiklanan dan tidak memuatkan iklan. Penyedia pengehosan mungkin memproses maklumat sambungan biasa semasa memaparkan laman. Draf dan huraian kerja tidak dihantar melalui URL atau permintaan rangkaian."],
+      ["Kuki, iklan dan pengehosan","Laman ini memaparkan iklan daripada Google AdSense. Google dan rakan kongsinya mungkin menggunakan kuki atau teknologi serupa untuk memaparkan iklan berdasarkan lawatan anda ke laman ini dan laman lain. Anda boleh mematikan iklan yang diperibadikan dalam Tetapan Iklan Google. Civora Resume tidak menetapkan kuki analitiknya sendiri. Penyedia pengehosan mungkin memproses maklumat sambungan biasa semasa memaparkan laman. Draf dan huraian kerja tidak dihantar melalui URL atau permintaan rangkaian."],
       ["Kawalan anda","Gunakan Resume Saya untuk memuat turun atau memadam draf. Pemadaman draf turut memadam versi terdahulu. Pilihan Padam semua data setempat membersihkan ruang kerja dan data pemulihan. Anda juga boleh memadam storan melalui tetapan pelayar."],
       ["Fail dimuat turun","Fail pada peranti atau yang dikongsi dengan perkhidmatan lain dikawal secara berasingan. Memadam draf di Civora Resume tidak memadam fail tersebut."],
     ]},
