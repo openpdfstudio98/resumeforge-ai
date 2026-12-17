@@ -12,6 +12,7 @@ export const site = {
     toolkit:"Everything you need to apply", toolkitCopy:"Write, refine and export your resume in one workspace.", gallery:"Find your starting point",
     copy:{builder:"Write and format your resume with a live A4 preview.",ats:"Check essential sections and compare keywords with a job description.",resumes:"Manage drafts and save JSON backups on your device.",templates:"Choose a professional A4 layout."},
     workspace:"WORKSPACE", resources:"RESOURCES", menu:"Menu", skip:"Skip to content",
+    resumeTools:"RESUME TOOLS", company:"COMPANY", tagline:"Free resume builder and ATS checker.",
   },
   ms: {
     nav:{dashboard:"Papan Pemuka",builder:"Pembina Resume",templates:"Templat",ats:"Semakan ATS",resumes:"Resume Saya",help:"Pusat Bantuan",about:"Tentang Kami",contact:"Hubungi",privacy:"Dasar Privasi",terms:"Terma Penggunaan",career:"Panduan Kerjaya"},
@@ -24,6 +25,7 @@ export const site = {
     toolkit:"Sedia untuk memohon kerja", toolkitCopy:"Tulis, kemas kini dan eksport resume dalam satu ruang kerja.", gallery:"Pilih templat untuk bermula",
     copy:{builder:"Tulis dan format resume dengan pratonton A4 masa nyata.",ats:"Semak bahagian penting dan bandingkan kata kunci dengan huraian kerja.",resumes:"Urus draf dan simpan sandaran JSON pada peranti anda.",templates:"Pilih susun atur A4 profesional."},
     workspace:"RUANG KERJA", resources:"SUMBER", menu:"Menu", skip:"Langkau ke kandungan",
+    resumeTools:"ALAT RESUME", company:"SYARIKAT", tagline:"Pembina resume dan semakan ATS percuma.",
   },
 } satisfies Record<Locale,unknown>;
 export type NavKey = keyof typeof site.en.nav;

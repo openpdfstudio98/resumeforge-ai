@@ -33,6 +33,15 @@ export function Shell({locale,path,sidebar,children}:{locale:Locale;path:string;
       return <a href={`${root}/${key}`} key={key} aria-current={path===key?"page":undefined}><Icon size={18}/><Ui>{t.nav[key]}</Ui></a>;
     })}</nav><p><Ui>{t.local}</Ui></p></aside><main id="content" className="workspace">{children}</main></div>
       :<main id="content">{children}</main>}
-    <footer className="site-footer"><div className="footer-inner"><Brand locale={locale}/><nav aria-label={t.resources}>{(["help","career","about","contact","privacy","terms"] as const).map(link)}</nav><nav aria-label={sisterSites[locale].label}><span><Ui>{sisterSites[locale].label}</Ui>:</span>{sisterSites[locale].links.map(([name,href])=><a key={href} href={href} translate="no">{name}</a>)}</nav></div></footer>
+    <footer className="site-footer"><div className="footer-inner sf-wrap">
+      <div className="sf-brand"><Brand locale={locale}/><p><Ui>{t.tagline}</Ui></p></div>
+      <div className="sf-grid">
+        <nav className="sf-col" aria-label={t.resumeTools}><h2 className="sf-head"><Ui>{t.resumeTools}</Ui></h2><ul>{(["builder","templates","ats","resumes","dashboard"] as const).map(key=><li key={key}>{link(key)}</li>)}</ul></nav>
+        <nav className="sf-col" aria-label={t.resources}><h2 className="sf-head"><Ui>{t.resources}</Ui></h2><ul>{(["help","career"] as const).map(key=><li key={key}>{link(key)}</li>)}</ul></nav>
+        <nav className="sf-col" aria-label={t.company}><h2 className="sf-head"><Ui>{t.company}</Ui></h2><ul>{(["about","contact","privacy","terms"] as const).map(key=><li key={key}>{link(key)}</li>)}</ul></nav>
+        <nav className="sf-col" aria-label={sisterSites[locale].label}><h2 className="sf-head"><Ui>{sisterSites[locale].label}</Ui></h2><ul>{sisterSites[locale].links.map(([name,href])=><li key={href}><a href={href} translate="no">{name}</a></li>)}</ul></nav>
+      </div>
+      <div className="sf-bottom"><span translate="no">© Civora Resume</span></div>
+    </div></footer>
   </>;
 }
