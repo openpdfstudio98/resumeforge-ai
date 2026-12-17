@@ -1,6 +1,7 @@
 import { ArrowRight, Check, FileText, FolderOpen, LayoutTemplate, ScanLine, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { articles } from "../lib/content";
+import { atsGuide } from "../lib/ats-guide";
 import { galleryOrder, galleryCopy, templateGroups } from "../lib/template-gallery";
 import { GalleryFilters } from "./gallery-filters";
 import { TemplateSample } from "./template-sample";
@@ -120,5 +121,18 @@ export function Reading({locale,path,guide}:{locale:Locale;path:NavKey;guide?:ty
     {content.sections.map(([heading,body])=><section key={heading}><h2><Ui>{heading}</Ui></h2><p><Ui>{body}</Ui></p></section>)}
     {path==="contact" && <a className="btn primary" href={email&&/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)?`mailto:${email}`:"https://github.com/openpdfstudio98"}><Ui>{extraCopy[locale].contact}</Ui><ArrowRight size={16}/></a>}
     {path==="privacy" && <a className="btn" href={`/${locale}/resumes`}><Ui>{t.nav.resumes}</Ui></a>}
+  </article>;
+}
+
+export function AtsGuide({locale}:{locale:Locale}) {
+  const g=atsGuide[locale];
+  return <article className="public-section article">
+    <h2><Ui>{g.heading}</Ui></h2>
+    <ol>{g.steps.map(step=><li key={step}><Ui>{step}</Ui></li>)}</ol>
+    <h2><Ui>{g.checksHeading}</Ui></h2>
+    <ul>{g.checks.map(([name,body])=><li key={name}><strong><Ui>{name}</Ui></strong>: <Ui>{body}</Ui></li>)}</ul>
+    <h2><Ui>{g.faqHeading}</Ui></h2>
+    {g.faq.map(([q,a])=><section key={q}><h3><Ui>{q}</Ui></h3><p><Ui>{a}</Ui></p></section>)}
+    <a className="text-link" href={`/${locale}/career/ats-keywords`}><Ui>{g.guide}</Ui> <ArrowRight size={16}/></a>
   </article>;
 }

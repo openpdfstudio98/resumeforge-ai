@@ -1,6 +1,7 @@
 import { ArrowUpRight, CircleHelp, FileText, FolderOpen, LayoutDashboard, LayoutTemplate, ScanLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { site, type NavKey } from "../lib/copy";
+import { sisterSites } from "../lib/ats-guide";
 import type { Locale } from "../lib/resume";
 import { Ui } from "./ui-language";
 import { LocaleLink } from "./locale-link";
@@ -32,6 +33,6 @@ export function Shell({locale,path,sidebar,children}:{locale:Locale;path:string;
       return <a href={`${root}/${key}`} key={key} aria-current={path===key?"page":undefined}><Icon size={18}/><Ui>{t.nav[key]}</Ui></a>;
     })}</nav><p><Ui>{t.local}</Ui></p></aside><main id="content" className="workspace">{children}</main></div>
       :<main id="content">{children}</main>}
-    <footer className="site-footer"><div className="footer-inner"><Brand locale={locale}/><nav aria-label={t.resources}>{(["help","career","about","contact","privacy","terms"] as const).map(link)}</nav></div></footer>
+    <footer className="site-footer"><div className="footer-inner"><Brand locale={locale}/><nav aria-label={t.resources}>{(["help","career","about","contact","privacy","terms"] as const).map(link)}</nav><nav aria-label={sisterSites[locale].label}><span><Ui>{sisterSites[locale].label}</Ui>:</span>{sisterSites[locale].links.map(([name,href])=><a key={href} href={href} translate="no">{name}</a>)}</nav></div></footer>
   </>;
 }

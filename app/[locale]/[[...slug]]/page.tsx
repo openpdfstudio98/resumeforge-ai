@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Gallery, Home, Reading } from "../../../components/public";
+import { AtsGuide, Gallery, Home, Reading } from "../../../components/public";
+import { atsGuide } from "../../../lib/ats-guide";
 import { Shell } from "../../../components/site-shell";
 import { Workspace } from "../../../components/workspace";
 import { guideKeys, type NavKey, type WorkRoute, workRoutes } from "../../../lib/copy";
@@ -35,9 +36,11 @@ export default async function Page({params}:Props) {
   const sidebar=workRoutes.includes(route as WorkRoute);
   const origin=siteOrigin();
   const structured=origin&&!path ? {"@context":"https://schema.org","@type":"WebApplication",name:"Civora Resume",url:`${origin}/${locale}`,inLanguage:locale,applicationCategory:"BusinessApplication",operatingSystem:"Any",offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}} : undefined;
+  const faq=path==="ats" ? {"@context":"https://schema.org","@type":"FAQPage",inLanguage:locale,mainEntity:atsGuide[locale].faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))} : undefined;
   return <Shell locale={locale} path={path} sidebar={sidebar}>
     {structured&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,"\\u003c")}}/>}
-    {!path?<Home locale={locale}/>:sidebar?<Workspace locale={locale} route={route as WorkRoute}/>
+    {faq&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faq).replace(/</g,"\\u003c")}}/>}
+    {!path?<Home locale={locale}/>:sidebar?<><Workspace locale={locale} route={route as WorkRoute}/>{route==="ats"&&<AtsGuide locale={locale}/>}</>
       :route==="templates"?<Gallery locale={locale} template={key as Template|undefined}/>
       :<Reading locale={locale} path={route as NavKey} guide={key as typeof guideKeys[number]|undefined}/>}
   </Shell>;

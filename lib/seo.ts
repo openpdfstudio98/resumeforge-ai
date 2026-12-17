@@ -1,9 +1,10 @@
 import { articles } from "./content";
 import { guideKeys, publicRoutes, site, workRoutes, type NavKey } from "./copy";
 import { templateKeys, templates, type Locale } from "./resume";
+import { atsGuide } from "./ats-guide";
 
-export const indexPaths=["",...publicRoutes,...templateKeys.map(key=>"templates/"+key),...guideKeys.map(key=>"career/"+key)];
-export const allPaths=[...indexPaths,...workRoutes];
+export const indexPaths=["",...publicRoutes,"ats",...templateKeys.map(key=>"templates/"+key),...guideKeys.map(key=>"career/"+key)];
+export const allPaths=[...new Set<string>([...indexPaths,...workRoutes])];
 export function siteOrigin() {
   const origin=process.env.RESUMEFORGE_SITE_URL;
   if (!origin) return undefined;
@@ -17,6 +18,7 @@ export function indexable() {
 export function pageInfo(locale:Locale,path:string) {
   const t=site[locale];
   if(!path)return {title:t.title,description:t.description};
+  if(path==="ats")return {title:atsGuide[locale].title,description:atsGuide[locale].description};
   const [route,key]=path.split("/");
   if(route==="templates" && key) {
     const template=templates[key as typeof templateKeys[number]];
