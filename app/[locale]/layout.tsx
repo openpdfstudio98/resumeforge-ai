@@ -29,6 +29,13 @@ export default async function Layout({children,params}:{children:ReactNode;param
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5858650167026791"
           crossOrigin="anonymous"
         />
+        {/* Vercel Web Analytics: counts visitors on production. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};",
+          }}
+        />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body>
         <UiLanguage locale={locale as Locale}>{children}</UiLanguage>
