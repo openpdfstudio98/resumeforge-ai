@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, Download, GripVertical, Plus, ShieldCheck, Trash2 }
 import { useDeferredValue, useRef, useState } from "react";
 import { generatePdf, loadFonts } from "../lib/document";
 import { blankEntry, fonts, labels, personalFields, reorder, sectionKeys, templateKeys, templates, type Entry, type Locale, type Resume, type SectionKey } from "../lib/resume";
+import { site, tipUrl } from "../lib/copy";
 import { work } from "../lib/work-copy";
 import { extraCopy } from "../lib/ui-language";
 import { useCopy, useUi } from "./ui-language";
@@ -20,6 +21,7 @@ export function Editor({resume,locale,update,warning}:{resume:Resume;locale:Loca
   const [mobile,setMobile]=useState<"edit"|"preview">("edit");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
+  const [exported,setExported]=useState(false);
   const latest=useRef(resume);
   const deferred=useDeferredValue(resume);
   const filled=Boolean(resume.photo)||documentBlocks(resume).length>0;
@@ -31,10 +33,11 @@ export function Editor({resume,locale,update,warning}:{resume:Resume;locale:Loca
   function rows(key:SectionKey,entries:Entry[]) {patch({sections:{...resume.sections,[key]:entries}});}
   function move(from:SectionKey,to:SectionKey) {patch({order:reorder(resume.order,from,to)});}
   async function exportFile(kind:"pdf"|"docx") {
-    setBusy(true);setError("");
+    setBusy(true);setError("");setExported(false);
     try {
       const blob=kind==="pdf" ? generatePdf(resume,await loadFonts(resume.font)).output("blob") : await (await import("../lib/word")).generateWord(resume);
       download(blob,`${name}.${kind}`);
+      setExported(true);
     } catch {setError(t.downloadError);}
     finally {setBusy(false);}
   }
@@ -49,6 +52,7 @@ export function Editor({resume,locale,update,warning}:{resume:Resume;locale:Loca
       </div>
     </header>
     {busy && <p role="status">{t.preparing}</p>}{error && <p className="alert" role="alert">{error}</p>}
+    {exported && <p className="small" role="status">{ui(site[locale].tipDone)} <a className="text-link" href={tipUrl} target="_blank" rel="noopener">{ui(site[locale].tip)}</a></p>}
     <div className="mobile-tabs actions">
       <button className="btn" aria-pressed={mobile==="edit"} onClick={()=>setMobile("edit")}>{t.editTab}</button>
       <button className="btn" aria-pressed={mobile==="preview"} onClick={()=>setMobile("preview")}>{t.preview}</button>

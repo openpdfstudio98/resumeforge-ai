@@ -13,6 +13,7 @@ export const site = {
     copy:{builder:"Write and format your resume with a live A4 preview.",ats:"Check essential sections and compare keywords with a job description.",resumes:"Manage drafts and save JSON backups on your device.",templates:"Choose a professional A4 layout."},
     workspace:"WORKSPACE", resources:"RESOURCES", menu:"Menu", skip:"Skip to content",
     resumeTools:"RESUME TOOLS", company:"COMPANY", tagline:"Free resume builder and ATS checker.",
+    tip:"Tip the developer", tipDone:"Your resume is downloaded. This tool is free, and tips are optional.",
   },
   ms: {
     nav:{dashboard:"Papan Pemuka",builder:"Pembina Resume",templates:"Templat",ats:"Semakan ATS",resumes:"Resume Saya",help:"Pusat Bantuan",about:"Tentang Kami",contact:"Hubungi",privacy:"Dasar Privasi",terms:"Terma Penggunaan",career:"Panduan Kerjaya"},
@@ -26,8 +27,10 @@ export const site = {
     copy:{builder:"Tulis dan format resume dengan pratonton A4 masa nyata.",ats:"Semak bahagian penting dan bandingkan kata kunci dengan huraian kerja.",resumes:"Urus draf dan simpan sandaran JSON pada peranti anda.",templates:"Pilih susun atur A4 profesional."},
     workspace:"RUANG KERJA", resources:"SUMBER", menu:"Menu", skip:"Langkau ke kandungan",
     resumeTools:"ALAT RESUME", company:"SYARIKAT", tagline:"Pembina resume dan semakan ATS percuma.",
+    tip:"Beri tip kepada pembangun", tipDone:"Resume anda sudah dimuat turun. Alat ini percuma, dan tip adalah pilihan.",
   },
 } satisfies Record<Locale,unknown>;
+export const tipUrl="https://buy.stripe.com/3cIeVf5IA2yd00b9yx1sQ0a?client_reference_id=civora-resume";
 export type NavKey = keyof typeof site.en.nav;
 export const workRoutes = ["dashboard","builder","ats","resumes"] as const;
 export type WorkRoute = typeof workRoutes[number];

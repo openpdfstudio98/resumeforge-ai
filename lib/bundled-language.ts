@@ -39,6 +39,8 @@ const translations:Translation[] = [
   [site.en.resumeTools,"ALAT CV","HERRAMIENTAS DE CURRÍCULUM","简历工具","أدوات السيرة الذاتية"],
   [site.en.company,"PERUSAHAAN","EMPRESA","公司","الشركة"],
   [site.en.tagline,"Pembuat CV dan pemeriksa ATS gratis.","Creador de currículums y verificador ATS gratis.","免费简历生成器和 ATS 检查工具。","أداة مجانية لإنشاء السيرة الذاتية وفحص ATS."],
+  [site.en.tip,"Beri tip untuk pengembang","Dar una propina al desarrollador","给开发者打赏","قدّم إكرامية للمطوّر"],
+  [site.en.tipDone,"CV Anda sudah diunduh. Alat ini gratis dan tip bersifat opsional.","Tu currículum se ha descargado. Esta herramienta es gratis y la propina es opcional.","简历已下载。本工具免费，打赏自愿。","تم تنزيل سيرتك الذاتية. هذه الأداة مجانية والإكرامية اختيارية."],
   [site.en.skip,"Lewati ke konten","Saltar al contenido","跳转到内容","انتقل إلى المحتوى"],
   [site.en.copy.builder,"Tulis dan tata CV dengan pratinjau A4 langsung.","Escribe y da formato a tu currículum con vista previa A4.","撰写和排版简历，实时预览 A4 效果。","اكتب سيرتك ونسّقها مع معاينة فورية بحجم A4."],
   [site.en.copy.ats,"Periksa bagian penting dan bandingkan kata kunci lowongan.","Revisa las secciones clave y compara palabras clave de la oferta.","检查关键部分并比对职位关键词。","راجع الأقسام المهمة وقارن الكلمات المفتاحية للوظيفة."],

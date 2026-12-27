@@ -1,6 +1,6 @@
 import { ArrowUpRight, CircleHelp, FileText, FolderOpen, LayoutDashboard, LayoutTemplate, ScanLine } from "lucide-react";
 import type { ReactNode } from "react";
-import { site, type NavKey } from "../lib/copy";
+import { site, tipUrl, type NavKey } from "../lib/copy";
 import { sisterSites } from "../lib/ats-guide";
 import type { Locale } from "../lib/resume";
 import { Ui } from "./ui-language";
@@ -41,7 +41,7 @@ export function Shell({locale,path,sidebar,children}:{locale:Locale;path:string;
         <nav className="sf-col" aria-label={t.company}><h2 className="sf-head"><Ui>{t.company}</Ui></h2><ul>{(["about","contact","privacy","terms"] as const).map(key=><li key={key}>{link(key)}</li>)}</ul></nav>
         <nav className="sf-col" aria-label={sisterSites[locale].label}><h2 className="sf-head"><Ui>{sisterSites[locale].label}</Ui></h2><ul>{sisterSites[locale].links.map(([name,href])=><li key={href}><a href={href} translate="no">{name}</a></li>)}</ul></nav>
       </div>
-      <div className="sf-bottom"><span translate="no">© Civora Resume · {locale==="ms"?"Dibuat di Malaysia":"Made in Malaysia"}</span></div>
+      <div className="sf-bottom"><span translate="no">© Civora Resume · {locale==="ms"?"Dibuat di Malaysia":"Made in Malaysia"}</span><a className="text-link" href={tipUrl} target="_blank" rel="noopener"><Ui>{t.tip}</Ui></a></div>
     </div></footer>
   </>;
 }
