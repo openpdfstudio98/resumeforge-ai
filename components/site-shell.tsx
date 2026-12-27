@@ -41,7 +41,7 @@ export function Shell({locale,path,sidebar,children}:{locale:Locale;path:string;
         <nav className="sf-col" aria-label={t.company}><h2 className="sf-head"><Ui>{t.company}</Ui></h2><ul>{(["about","contact","privacy","terms"] as const).map(key=><li key={key}>{link(key)}</li>)}</ul></nav>
         <nav className="sf-col" aria-label={sisterSites[locale].label}><h2 className="sf-head"><Ui>{sisterSites[locale].label}</Ui></h2><ul>{sisterSites[locale].links.map(([name,href])=><li key={href}><a href={href} translate="no">{name}</a></li>)}</ul></nav>
       </div>
-      <div className="sf-bottom"><span translate="no">© Civora Resume</span></div>
+      <div className="sf-bottom"><span translate="no">© Civora Resume · {locale==="ms"?"Dibuat di Malaysia":"Made in Malaysia"}</span></div>
     </div></footer>
   </>;
 }
